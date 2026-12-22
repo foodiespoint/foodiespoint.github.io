@@ -10,7 +10,7 @@
 
   <title>Foodies Point Beta</title>
 
-  <link rel="manifest" href="/manifest.json?v=75.5">
+  <link rel="manifest" href="/manifest.json?v=75.6">
   <meta name="theme-color" content="#D9534F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -269,17 +269,21 @@
     }
 
     .app-title {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--primary-color);
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
       white-space: nowrap;
+      max-width: 52%;
+      overflow: hidden;
+      text-overflow: ellipsis;
       user-select: none;
       touch-action: pan-x;
       cursor: grab;
-      padding: 10px;
+      padding: 10px 4px;
+      text-align: center;
     }
     
     .app-title:active {
@@ -313,6 +317,28 @@
       padding-bottom: 2px;
     }
 
+    .btn-orders-header {
+      border: 1px solid #F0D4D3;
+      background: #FFF6F5;
+      color: var(--primary-color);
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 17px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-orders-header:active {
+      transform: scale(0.96);
+      background: #FDECEB;
+    }
+
     .btn-menu-icon {
       border: 1px solid var(--border-color);
       background: var(--bg-light);
@@ -330,8 +356,8 @@
     }
 
     .section-title {
-      font-size: 1.1rem;
-      margin-bottom: 10px;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
       font-weight: 700;
     }
 
@@ -512,7 +538,7 @@
       overflow: hidden;
       border-radius: 14px;
       padding: 14px 16px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       text-align: center;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
       flex-shrink: 0;
@@ -560,8 +586,7 @@
     }
 
     /* INSIDE FESTIVE SECTION: TASTEFUL, READABLE ACCENTS */
-    #customer-view.festive-themed-active .customer-upper {
-      border-bottom-color: var(--festive-accent);
+    #customer-view.festive-themed-active .customer-full-menu {
       background-image: radial-gradient(var(--festive-dot) 1.5px, transparent 1.5px);
       background-size: 18px 18px;
     }
@@ -720,7 +745,7 @@
       color: #2E7D32;
     }
 
-    /* CUSTOMER MENU VIEW */
+    /* FULL-SCREEN CUSTOMER MENU VIEW */
     #customer-view {
       display: none; 
       position: absolute;
@@ -735,17 +760,13 @@
       margin: 0 auto;
     }
 
-    .customer-half {
-      flex: 1 1 50%;
+    .customer-full-menu {
+      flex: 1 1 100%;
       min-height: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      padding: 12px 16px 8px 16px;
-    }
-
-    .customer-upper {
-      border-bottom: 3px solid var(--primary-color);
+      padding: 18px 18px 16px 18px;
       background: var(--bg-light);
     }
 
@@ -753,13 +774,13 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding-right: 4px;
+      padding: 2px 4px 12px 2px;
       -webkit-overflow-scrolling: touch;
     }
 
     .customer-checkout-bar {
       flex-shrink: 0;
-      padding-top: 10px;
+      padding-top: 14px;
       background: transparent;
       border-top: 1px solid var(--border-color);
     }
@@ -769,9 +790,9 @@
       background: var(--primary-color);
       color: var(--white);
       border: none;
-      padding: 12px;
+      padding: 13px;
       border-radius: 28px;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(217, 83, 79, 0.3);
@@ -784,8 +805,52 @@
       box-shadow: none;
     }
 
-    .customer-lower {
+    /* DEDICATED CUSTOMER ORDER HISTORY PAGE */
+    #customer-orders-view {
+      display: none;
+      position: absolute;
+      top: 56px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1100;
+      background: var(--bg-light);
+      flex-direction: column;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 18px 18px 14px 18px;
+      overflow: hidden;
+    }
+
+    .orders-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .orders-page-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .btn-clear-history {
+      border: 1px solid var(--border-color);
       background: var(--white);
+      color: #666;
+      padding: 5px 12px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear-history:active {
+      background: #EAEAEA;
     }
 
     .history-scroll-area {
@@ -799,18 +864,18 @@
     .menu-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .menu-card {
       background: var(--white);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       transition: all 0.25s ease;
     }
 
@@ -984,11 +1049,12 @@
     }
 
     .customer-order-card {
-      background: var(--bg-light);
+      background: var(--white);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
     .customer-order-header {
@@ -1102,22 +1168,6 @@
       overflow-y: auto;
       padding: 16px;
       -webkit-overflow-scrolling: touch;
-    }
-
-    .sticky-section-title {
-      position: sticky;
-      top: 0;
-      background: var(--white);
-      padding: 8px 0 10px 0;
-      margin-bottom: 10px;
-      z-index: 10;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--primary-color);
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     /* INCOMING ORDERS SECTION DROPDOWN ACCORDION */
@@ -1462,10 +1512,11 @@
 
         <div class="app-title" id="main-app-title">
           <span id="main-app-title-text">Foodies Point</span>
-          <span id="kitchen-version-badge">v75.5-Beta</span>
+          <span id="kitchen-version-badge">v75.6-Beta</span>
         </div>
 
         <div class="header-right-group">
+          <button class="btn-orders-header" id="header-customer-orders-btn" onclick="openCustomerOrdersPage()" aria-label="Order History">🧾 Orders</button>
           <button class="btn-menu-icon" id="header-main-menu-btn" onclick="toggleAppDropdown()" aria-label="Menu" style="display: none;">☰</button>
         </div>
       </header>
@@ -1540,9 +1591,9 @@
         </div>
       </main>
 
-      <!-- CUSTOMER ORDER VIEW -->
+      <!-- CUSTOMER FULL-SCREEN MENU VIEW -->
       <main id="customer-view">
-        <div class="customer-half customer-upper" id="customer-upper-half">
+        <div class="customer-full-menu" id="customer-upper-half">
           <div id="festive-theme-banner" class="festive-theme-banner"></div>
           <h2 class="section-title" id="customer-menu-section-title" style="flex-shrink: 0;">Today's Live Menu</h2>
           <div class="menu-scroll-area">
@@ -1554,15 +1605,16 @@
             <button class="btn-place-order" id="btn-place-order" onclick="openOrderOptionsModal()">Place Order</button>
           </div>
         </div>
+      </main>
 
-        <div class="customer-half customer-lower">
-          <div class="sticky-section-title" style="flex-shrink: 0;">
-            <span>My Order History & Status</span>
-            <button type="button" onclick="clearCustomerHistory()" style="border:none; background:transparent; font-size:0.75rem; color:#888; cursor:pointer;">Clear</button>
-          </div>
-          <div class="history-scroll-area" id="customer-orders-container">
-            <p style="text-align:center; padding: 20px; color:#666;">No past orders yet. Orders placed from this device will appear here!</p>
-          </div>
+      <!-- DEDICATED CUSTOMER ORDER HISTORY & STATUS PAGE -->
+      <main id="customer-orders-view">
+        <div class="orders-page-header">
+          <h2>My Order History & Status</h2>
+          <button type="button" class="btn-clear-history" onclick="clearCustomerHistory()">Clear</button>
+        </div>
+        <div class="history-scroll-area" id="customer-orders-container">
+          <p style="text-align:center; padding: 48px 20px; color:#666;">No past orders yet. Orders placed from this device will appear here!</p>
         </div>
       </main>
 
@@ -1876,6 +1928,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=75.5"></script>
+  <script src="/app.js?v=75.6"></script>
 </body>
 </html>
