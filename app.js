@@ -1,7 +1,7 @@
 // ==========================================================================
-// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.7 - BETA ISOLATED)
+// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.8 - BETA ISOLATED)
 // ==========================================================================
-const CURRENT_APP_VERSION = "v75.7";
+const CURRENT_APP_VERSION = "v75.8";
 const VAPID_PUBLIC_KEY = "BCYZCGMueIWWUU7cA2m4-fmHK0gEbmwqfSMHyzXr4AGdyhDi53mct0OoEfnPttK-1D3LV8guB3-RtfFYABa82bo";
 const RENDER_BACKEND_URL = "https://foodies-backend-9vvj.onrender.com";
 
@@ -114,6 +114,25 @@ const DEFAULT_FESTIVE_ITEMS = [
   { id: 'fest-007', category: '', name: 'Triangle Mini Pizza', price: 50 },
   { id: 'fest-008', category: '', name: 'Veg. Burger', price: 50 }
 ];
+
+function mergeDefaultFestiveItems(remoteCatalog) {
+  const remoteList = Array.isArray(remoteCatalog)
+    ? remoteCatalog.filter(Boolean)
+    : (remoteCatalog && typeof remoteCatalog === 'object' ? Object.values(remoteCatalog).filter(Boolean) : []);
+
+  const merged = [...remoteList];
+  const existingIds = new Set(merged.map(i => i.id));
+  const existingNames = new Set(merged.map(i => (i.name || '').trim().toLowerCase()));
+
+  DEFAULT_FESTIVE_ITEMS.forEach((defItem) => {
+    const normName = defItem.name.trim().toLowerCase();
+    if (!existingIds.has(defItem.id) && !existingNames.has(normName)) {
+      merged.push({ ...defItem });
+    }
+  });
+
+  return merged;
+}
 
 const FESTIVE_THEMES = {
   default: {
@@ -465,7 +484,6 @@ function applySectionSettingsToUI() {
         if (statusPill) statusPill.style.display = 'inline-block';
       }
 
-      // Subtle, readable Festive Special accent on Customer Dashboard Card (no full box fill)
       if (menuKey === 'festive') {
         const themePill = document.getElementById('festive-card-theme-pill');
         if (festiveTheme.key !== 'default' && enabled) {
@@ -553,7 +571,6 @@ function applySectionSettingsToUI() {
     updateDashboardMenuHighlight(menuKey);
   });
 
-  // 3. Refresh active views if currently open
   if (!isKitchenMode && currentAppView === 'live-menu') {
     const activeLabel = getSectionLabel(activeCustomerMenuKey);
     document.getElementById('main-app-title-text').textContent = activeLabel;
@@ -726,6 +743,7 @@ function selectFestiveTheme(themeKey) {
 
 function getCatalogForMenu(menuKey) {
   if (menuKey === 'daily') return activeMenuItems;
+  if (menuKey === 'festive') return mergeDefaultFestiveItems(sectionCatalogsByKey.festive);
   return sectionCatalogsByKey[menuKey] || [];
 }
 
@@ -1166,7 +1184,6 @@ function checkDaily6PMReset() {
   const todayStr = now.toDateString();
   const lastResetDate = localStorage.getItem('fp_beta_last_reset_date');
 
-  // Strictly applies ONLY to Daily Live Menu; all other sections remain unaffected
   if (hour >= 18 && hour < 21 && lastResetDate !== todayStr) {
     localStorage.setItem('fp_beta_last_reset_date', todayStr);
     menuSnapshotsByKey.daily = null;
@@ -1708,10 +1725,12 @@ function loadDynamicMenuCatalog() {
     const cfg = MENU_CONFIGS[menuKey];
     db.ref(cfg.catalogPath).on('value', (snap) => {
       const catalog = snap.val();
-      if (Array.isArray(catalog) && catalog.length > 0) {
-        sectionCatalogsByKey[menuKey] = catalog;
+      if (menuKey === 'festive') {
+        sectionCatalogsByKey.festive = mergeDefaultFestiveItems(catalog);
       } else {
-        sectionCatalogsByKey[menuKey] = (menuKey === 'festive') ? [...DEFAULT_FESTIVE_ITEMS] : [];
+        sectionCatalogsByKey[menuKey] = Array.isArray(catalog)
+          ? catalog.filter(Boolean)
+          : (catalog && typeof catalog === 'object' ? Object.values(catalog).filter(Boolean) : []);
       }
       if (isKitchenMode && activeKitchenMenuKey === menuKey) renderKitchenMenu();
       if (!isKitchenMode && currentAppView === 'live-menu' && activeCustomerMenuKey === menuKey) {
@@ -1814,7 +1833,7 @@ function saveNewItem() {
     if (db) db.ref('beta_menu_catalog').set(activeMenuItems);
   } else {
     const cfg = MENU_CONFIGS[activeKitchenMenuKey];
-    const list = sectionCatalogsByKey[activeKitchenMenuKey] || [];
+    const list = [...getCatalogForMenu(activeKitchenMenuKey)];
     list.push(newItem);
     sectionCatalogsByKey[activeKitchenMenuKey] = list;
     if (db && cfg) db.ref(cfg.catalogPath).set(list);
@@ -1862,11 +1881,12 @@ function saveEditedItem() {
     }
   } else {
     const cfg = MENU_CONFIGS[activeKitchenMenuKey];
-    const list = sectionCatalogsByKey[activeKitchenMenuKey] || [];
+    const list = [...getCatalogForMenu(activeKitchenMenuKey)];
     const itemIndex = list.findIndex(i => i.id === id);
     if (itemIndex > -1) {
       list[itemIndex].name = newName;
       list[itemIndex].price = newPrice;
+      sectionCatalogsByKey[activeKitchenMenuKey] = list;
       if (db && cfg) db.ref(cfg.catalogPath).set(list);
     }
   }
@@ -2180,7 +2200,6 @@ function renderCustomerMenuFromSnapshot(activeIds) {
     return;
   }
 
-  // 6 PM - 9 PM closing window applies ONLY to Daily Live Menu; all other sections remain open
   if (activeCustomerMenuKey === 'daily' && isDuringBreakWindow()) {
     container.innerHTML = `
       <div style="text-align:center; padding: 48px 20px; color:#555;">
