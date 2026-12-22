@@ -10,7 +10,7 @@
 
   <title>Foodies Point Beta</title>
 
-  <link rel="manifest" href="/manifest.json?v=75.3">
+  <link rel="manifest" href="/manifest.json?v=75.4">
   <meta name="theme-color" content="#D9534F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -63,7 +63,6 @@
       pointer-events: none;
     }
 
-    /* TOP AREA: Scaled down Logo & Text Beside Each Other (Top 5%) */
     .splash-header-box {
       position: absolute;
       top: 5%; 
@@ -147,7 +146,6 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* ABSOLUTE CENTERED LOGIN BUTTON */
     .splash-btn {
       position: absolute;
       top: 50%;
@@ -173,7 +171,6 @@
       transform: translate(-50%, -50%) scale(0.97); 
     }
 
-    /* COMPLETE WINDOW RIGID WRAPPER */
     #app-root {
       position: fixed;
       top: 0;
@@ -271,7 +268,6 @@
       position: relative;
     }
 
-    /* Title acts as the secret slider */
     .app-title {
       font-size: 1.25rem;
       font-weight: 700;
@@ -399,12 +395,163 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.04);
       border: 2px solid var(--border-color);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
       text-align: left;
     }
 
     .dash-card:active {
       transform: scale(0.97);
+    }
+
+    /* DISABLED SECTION STATE (CUSTOMER DASHBOARD) */
+    .dash-card.section-disabled {
+      opacity: 0.52;
+      filter: grayscale(0.75);
+      pointer-events: none;
+      background: #F1F1F1 !important;
+      border-color: #DCDCDC !important;
+    }
+
+    .cust-disabled-pill {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #B71C1C;
+      background: #FFEBEE;
+      padding: 3px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* KITCHEN HUB CARD LAYOUT WITH CONTROLS */
+    .kitchen-dash-card {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 16px 16px 12px 16px;
+      gap: 12px;
+    }
+
+    .kitchen-dash-card.kitchen-card-disabled {
+      border-color: #E5A4A4;
+      background: #FFF9F9;
+    }
+
+    .kitchen-card-main {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .kitchen-card-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-section-ctrl {
+      border: 1px solid var(--border-color);
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-section-ctrl:active {
+      transform: scale(0.96);
+    }
+
+    .btn-section-active {
+      background: #E8F5E9;
+      border-color: #A5D6A7;
+      color: #2E7D32;
+    }
+
+    .btn-section-disabled {
+      background: #FFEBEE;
+      border-color: #EF9A9A;
+      color: #C62828;
+    }
+
+    .btn-section-theme {
+      background: #FFF3E0;
+      border-color: #FFCC80;
+      color: #E65100;
+    }
+
+    /* FESTIVE THEME BANNER INSIDE CUSTOMER VIEW */
+    .festive-theme-banner {
+      display: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    /* FESTIVE THEME PICKER MODAL LIST */
+    .theme-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+      margin: 14px 0 16px 0;
+      padding-right: 4px;
+      text-align: left;
+    }
+
+    .theme-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--white);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .theme-option-btn.is-selected {
+      border-color: var(--primary-color);
+      background: #FFF5F5;
+    }
+
+    .theme-option-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .theme-option-name {
+      flex: 1;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .theme-selected-check {
+      color: var(--primary-color);
+      font-weight: 800;
+      font-size: 1rem;
     }
 
     /* GREEN HIGHLIGHT & TEXTLESS BADGE DOT WHEN NEW ITEMS ARE POSTED */
@@ -511,7 +658,7 @@
     .customer-checkout-bar {
       flex-shrink: 0;
       padding-top: 10px;
-      background: var(--bg-light);
+      background: transparent;
       border-top: 1px solid var(--border-color);
     }
 
@@ -1164,7 +1311,6 @@
   <!-- APP LANDING / SPLASH SCREEN -->
   <div id="app-splash-screen">
     
-    <!-- TITLE & LOGO AT THE TOP (5% Down) -->
     <div id="splash-header-box" class="splash-header-box">
       <div class="splash-brand-row">
         <img id="splash-logo" class="splash-logo" src="/icon.png" alt="Foodies Point Logo">
@@ -1175,13 +1321,11 @@
       </div>
     </div>
 
-    <!-- LOADER BOX: Static at 25% Top -->
     <div id="splash-loader-box" class="splash-loader-box">
       <span class="splash-loading-text">Connecting to kitchen...</span>
       <div class="splash-loader"></div>
     </div>
 
-    <!-- LOGIN BUTTON CENTERED -->
     <a href="javascript:void(0)" id="splash-login-btn" class="splash-btn" onclick="executeAppLogin()">
       Login & Enter
     </a>
@@ -1214,10 +1358,9 @@
           <button class="btn-back-arrow" id="header-back-btn" onclick="handleHeaderBack()" style="display: none;" aria-label="Back">←</button>
         </div>
 
-        <!-- DYNAMIC APP TITLE & VERSION BADGE -->
         <div class="app-title" id="main-app-title">
           <span id="main-app-title-text">Foodies Point</span>
-          <span id="kitchen-version-badge">v75.3-Beta</span>
+          <span id="kitchen-version-badge">v75.4-Beta</span>
         </div>
 
         <div class="header-right-group">
@@ -1239,6 +1382,7 @@
             <div class="dash-text">
               <h3>Daily Live Menu</h3>
               <p>Fresh meals, updated daily</p>
+              <span class="cust-disabled-pill" id="cust-disabled-pill-daily">Unavailable</span>
             </div>
             <div class="dash-arrow">➔</div>
           </div>
@@ -1250,6 +1394,7 @@
             <div class="dash-text">
               <h3>Festive Special</h3>
               <p>Exclusive combos & sweets</p>
+              <span class="cust-disabled-pill" id="cust-disabled-pill-festive">Unavailable</span>
             </div>
             <div class="dash-arrow">➔</div>
           </div>
@@ -1261,6 +1406,7 @@
             <div class="dash-text">
               <h3>Bulk / Party Orders</h3>
               <p>For your special events</p>
+              <span class="cust-disabled-pill" id="cust-disabled-pill-party">Unavailable</span>
             </div>
             <div class="dash-arrow">➔</div>
           </div>
@@ -1272,6 +1418,7 @@
             <div class="dash-text">
               <h3>Preserved Food and Condiments</h3>
               <p>Homemade pickles, chutneys & spreads</p>
+              <span class="cust-disabled-pill" id="cust-disabled-pill-preserved">Unavailable</span>
             </div>
             <div class="dash-arrow">➔</div>
           </div>
@@ -1283,6 +1430,7 @@
             <div class="dash-text">
               <h3>Bakery Products</h3>
               <p>Fresh cakes, cupcakes & baked treats</p>
+              <span class="cust-disabled-pill" id="cust-disabled-pill-bakery">Unavailable</span>
             </div>
             <div class="dash-arrow">➔</div>
           </div>
@@ -1291,7 +1439,8 @@
 
       <!-- CUSTOMER ORDER VIEW -->
       <main id="customer-view">
-        <div class="customer-half customer-upper">
+        <div class="customer-half customer-upper" id="customer-upper-half">
+          <div id="festive-theme-banner" class="festive-theme-banner"></div>
           <h2 class="section-title" id="customer-menu-section-title" style="flex-shrink: 0;">Today's Live Menu</h2>
           <div class="menu-scroll-area">
             <div class="menu-list" id="customer-menu-container">
@@ -1318,58 +1467,89 @@
       <section id="kitchen-dashboard-view">
         <div class="dash-welcome">
           <h2>Kitchen Console</h2>
-          <p>Select a menu section to manage and publish</p>
+          <p>Select a menu section to manage, rename, or disable</p>
         </div>
 
         <div class="dash-grid">
           <!-- Kitchen Card 1: Daily Live Menu -->
-          <div class="dash-card" onclick="openKitchenMenuSection('daily')">
-            <div class="dash-icon" style="background: #FFF3E0; color: #E65100;">🍲</div>
-            <div class="dash-text">
-              <h3>Daily Live Menu</h3>
-              <p>Fresh meals, updated daily</p>
+          <div class="dash-card kitchen-dash-card" id="kitchen-card-daily" onclick="openKitchenMenuSection('daily')">
+            <div class="kitchen-card-main">
+              <div class="dash-icon" style="background: #FFF3E0; color: #E65100;">🍲</div>
+              <div class="dash-text">
+                <h3>Daily Live Menu</h3>
+                <p>Fresh meals, updated daily</p>
+              </div>
+              <div class="dash-arrow">➔</div>
             </div>
-            <div class="dash-arrow">➔</div>
+            <div class="kitchen-card-controls">
+              <button type="button" class="btn-section-ctrl btn-section-active" id="kitchen-toggle-btn-daily" onclick="event.stopPropagation(); toggleSectionEnabled('daily')">🟢 Active</button>
+              <button type="button" class="btn-section-ctrl" onclick="event.stopPropagation(); openRenameSectionModal('daily')">✏ Rename</button>
+            </div>
           </div>
 
           <!-- Kitchen Card 2: Festive Special -->
-          <div class="dash-card" onclick="openKitchenMenuSection('festive')">
-            <div class="dash-icon" style="background: #E8F5E9; color: #2E7D32;">🎉</div>
-            <div class="dash-text">
-              <h3>Festive Special</h3>
-              <p>Exclusive combos & sweets</p>
+          <div class="dash-card kitchen-dash-card" id="kitchen-card-festive" onclick="openKitchenMenuSection('festive')">
+            <div class="kitchen-card-main">
+              <div class="dash-icon" style="background: #E8F5E9; color: #2E7D32;">🎉</div>
+              <div class="dash-text">
+                <h3>Festive Special</h3>
+                <p>Exclusive combos & sweets</p>
+              </div>
+              <div class="dash-arrow">➔</div>
             </div>
-            <div class="dash-arrow">➔</div>
+            <div class="kitchen-card-controls">
+              <button type="button" class="btn-section-ctrl btn-section-active" id="kitchen-toggle-btn-festive" onclick="event.stopPropagation(); toggleSectionEnabled('festive')">🟢 Active</button>
+              <button type="button" class="btn-section-ctrl" onclick="event.stopPropagation(); openRenameSectionModal('festive')">✏ Rename</button>
+              <button type="button" class="btn-section-ctrl btn-section-theme" id="kitchen-festive-theme-btn" onclick="event.stopPropagation(); openFestiveThemeModal()">🎨 Theme</button>
+            </div>
           </div>
           
           <!-- Kitchen Card 3: Bulk / Party Orders -->
-          <div class="dash-card" onclick="openKitchenMenuSection('party')">
-            <div class="dash-icon" style="background: #E3F2FD; color: #1565C0;">🎊</div>
-            <div class="dash-text">
-              <h3>Bulk / Party Orders</h3>
-              <p>For your special events</p>
+          <div class="dash-card kitchen-dash-card" id="kitchen-card-party" onclick="openKitchenMenuSection('party')">
+            <div class="kitchen-card-main">
+              <div class="dash-icon" style="background: #E3F2FD; color: #1565C0;">🎊</div>
+              <div class="dash-text">
+                <h3>Bulk / Party Orders</h3>
+                <p>For your special events</p>
+              </div>
+              <div class="dash-arrow">➔</div>
             </div>
-            <div class="dash-arrow">➔</div>
+            <div class="kitchen-card-controls">
+              <button type="button" class="btn-section-ctrl btn-section-active" id="kitchen-toggle-btn-party" onclick="event.stopPropagation(); toggleSectionEnabled('party')">🟢 Active</button>
+              <button type="button" class="btn-section-ctrl" onclick="event.stopPropagation(); openRenameSectionModal('party')">✏ Rename</button>
+            </div>
           </div>
 
           <!-- Kitchen Card 4: Preserved Food and Condiments -->
-          <div class="dash-card" onclick="openKitchenMenuSection('preserved')">
-            <div class="dash-icon" style="background: #FFF8E1; color: #F57F17;">🫙</div>
-            <div class="dash-text">
-              <h3>Preserved Food and Condiments</h3>
-              <p>Homemade pickles, chutneys & spreads</p>
+          <div class="dash-card kitchen-dash-card" id="kitchen-card-preserved" onclick="openKitchenMenuSection('preserved')">
+            <div class="kitchen-card-main">
+              <div class="dash-icon" style="background: #FFF8E1; color: #F57F17;">🫙</div>
+              <div class="dash-text">
+                <h3>Preserved Food and Condiments</h3>
+                <p>Homemade pickles, chutneys & spreads</p>
+              </div>
+              <div class="dash-arrow">➔</div>
             </div>
-            <div class="dash-arrow">➔</div>
+            <div class="kitchen-card-controls">
+              <button type="button" class="btn-section-ctrl btn-section-active" id="kitchen-toggle-btn-preserved" onclick="event.stopPropagation(); toggleSectionEnabled('preserved')">🟢 Active</button>
+              <button type="button" class="btn-section-ctrl" onclick="event.stopPropagation(); openRenameSectionModal('preserved')">✏ Rename</button>
+            </div>
           </div>
 
           <!-- Kitchen Card 5: Bakery Products -->
-          <div class="dash-card" onclick="openKitchenMenuSection('bakery')">
-            <div class="dash-icon" style="background: #FCE4EC; color: #C2185B;">🥐</div>
-            <div class="dash-text">
-              <h3>Bakery Products</h3>
-              <p>Fresh cakes, cupcakes & baked treats</p>
+          <div class="dash-card kitchen-dash-card" id="kitchen-card-bakery" onclick="openKitchenMenuSection('bakery')">
+            <div class="kitchen-card-main">
+              <div class="dash-icon" style="background: #FCE4EC; color: #C2185B;">🥐</div>
+              <div class="dash-text">
+                <h3>Bakery Products</h3>
+                <p>Fresh cakes, cupcakes & baked treats</p>
+              </div>
+              <div class="dash-arrow">➔</div>
             </div>
-            <div class="dash-arrow">➔</div>
+            <div class="kitchen-card-controls">
+              <button type="button" class="btn-section-ctrl btn-section-active" id="kitchen-toggle-btn-bakery" onclick="event.stopPropagation(); toggleSectionEnabled('bakery')">🟢 Active</button>
+              <button type="button" class="btn-section-ctrl" onclick="event.stopPropagation(); openRenameSectionModal('bakery')">✏ Rename</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1417,8 +1597,8 @@
         </div>
       </section>
 
-    </div> <!-- End main-app-content -->
-  </div> <!-- End app-root -->
+    </div>
+  </div>
 
   <!-- UNIFIED APP DROPDOWN MENU & BACKDROP -->
   <div class="app-dropdown-backdrop" id="app-dropdown-backdrop" onclick="toggleAppDropdown(false)"></div>
@@ -1431,6 +1611,41 @@
   </div>
 
   <!-- MODALS -->
+  <div class="modal-overlay" id="rename-section-modal">
+    <div class="modal-card">
+      <h3>Rename Section</h3>
+      <p style="font-size: 0.85rem; color: #666; margin-top: 4px;">Update how this section appears to customers.</p>
+      
+      <input type="hidden" id="rename-section-key">
+      <div class="form-field-group">
+        <span class="form-label">Section Name:</span>
+        <input type="text" id="rename-section-name-input" placeholder="e.g. Diwali Specials" maxlength="50">
+        
+        <span class="form-label" style="margin-top: 8px;">Subtitle (Optional):</span>
+        <input type="text" id="rename-section-desc-input" placeholder="Short description" maxlength="70">
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button class="btn-action" style="background: #EAEAEA;" onclick="closeRenameSectionModal()">Cancel</button>
+        <button class="btn-action btn-complete" onclick="saveRenamedSection()">Save</button>
+      </div>
+      <button type="button" onclick="resetSectionNameToDefault()" style="margin-top: 12px; border: none; background: transparent; color: #888; font-size: 0.8rem; text-decoration: underline; cursor: pointer;">Reset to Default Name</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="festive-theme-modal">
+    <div class="modal-card">
+      <h3>Festive Special Theme</h3>
+      <p style="font-size: 0.85rem; color: #666; margin-top: 4px;">Pick an occasion theme to decorate the section.</p>
+      
+      <div id="festive-theme-options-list" class="theme-options-list"></div>
+
+      <div style="display: flex;">
+        <button class="btn-action" style="background: #EAEAEA; width: 100%;" onclick="closeFestiveThemeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="add-item-modal">
     <div class="modal-card">
       <h3>Add New Item</h3>
@@ -1558,6 +1773,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=75.3"></script>
+  <script src="/app.js?v=75.4"></script>
 </body>
 </html>
