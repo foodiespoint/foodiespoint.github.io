@@ -1,7 +1,7 @@
 // ==========================================================================
-// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.4 - BETA ISOLATED)
+// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.5 - BETA ISOLATED)
 // ==========================================================================
-const CURRENT_APP_VERSION = "v75.4";
+const CURRENT_APP_VERSION = "v75.5";
 const VAPID_PUBLIC_KEY = "BCYZCGMueIWWUU7cA2m4-fmHK0gEbmwqfSMHyzXr4AGdyhDi53mct0OoEfnPttK-1D3LV8guB3-RtfFYABa82bo";
 const RENDER_BACKEND_URL = "https://foodies-backend-9vvj.onrender.com";
 
@@ -107,210 +107,249 @@ const FESTIVE_THEMES = {
   default: {
     key: 'default',
     name: 'Classic (Default)',
+    pillLabel: '',
     icon: '🎉',
+    motif: '',
     bannerTitle: '',
     bannerSub: '',
-    cardBg: '#FFFFFF',
+    accent: '#D9534F',
+    accentSoft: '#E8F5E9',
     cardBorder: '#EAEAEA',
     iconBg: '#E8F5E9',
     iconColor: '#2E7D32',
-    textColor: '#2D2D2D',
-    subColor: '#777777',
     bannerBg: '',
     bannerText: '',
-    menuBg: '#F8F9FA'
+    menuBg: '#F8F9FA',
+    dotColor: 'rgba(217, 83, 79, 0.08)',
+    btnBg: '#D9534F'
   },
   newyear: {
     key: 'newyear',
     name: 'New Year',
+    pillLabel: 'New Year',
     icon: '🥂',
-    bannerTitle: '✨ Happy New Year Specials ✨',
+    motif: '✨ 🥂 🎆',
+    bannerTitle: 'Happy New Year Specials',
     bannerSub: 'Celebrate the new year with freshly made treats!',
-    cardBg: 'linear-gradient(135deg, #162238 0%, #273C63 100%)',
-    cardBorder: '#D4AF37',
-    iconBg: 'rgba(212, 175, 55, 0.2)',
-    iconColor: '#FFD700',
-    textColor: '#FFFFFF',
-    subColor: '#E6D6A8',
+    accent: '#1E3A5F',
+    accentSoft: '#EDF2FA',
+    cardBorder: '#C5D5EA',
+    iconBg: '#EDF2FA',
+    iconColor: '#1E3A5F',
     bannerBg: 'linear-gradient(135deg, #162238 0%, #2A4370 100%)',
-    bannerText: '#FFD700',
-    menuBg: '#F4F6FA'
+    bannerText: '#FFE082',
+    menuBg: '#F4F7FC',
+    dotColor: 'rgba(30, 58, 95, 0.09)',
+    btnBg: '#1E3A5F'
   },
   sankranti: {
     key: 'sankranti',
     name: 'Makar Sankranti / Lohri',
+    pillLabel: 'Sankranti & Lohri',
     icon: '🪁',
-    bannerTitle: '🪁 Makar Sankranti & Lohri Specials 🔥',
+    motif: '🪁 🔥 🌾',
+    bannerTitle: 'Makar Sankranti & Lohri Specials',
     bannerSub: 'Warm seasonal sweets & festive delicacies',
-    cardBg: 'linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%)',
-    cardBorder: '#FB8C00',
-    iconBg: '#FFCC80',
-    iconColor: '#E65100',
-    textColor: '#4E2A00',
-    subColor: '#8D4E00',
-    bannerBg: 'linear-gradient(135deg, #F57C00 0%, #FFB300 100%)',
+    accent: '#D96B00',
+    accentSoft: '#FFF3E0',
+    cardBorder: '#FFD180',
+    iconBg: '#FFF3E0',
+    iconColor: '#D96B00',
+    bannerBg: 'linear-gradient(135deg, #E65100 0%, #FB8C00 100%)',
     bannerText: '#FFFFFF',
-    menuBg: '#FFF9F0'
+    menuBg: '#FFFBF4',
+    dotColor: 'rgba(217, 107, 0, 0.10)',
+    btnBg: '#D96B00'
   },
   patriotic: {
     key: 'patriotic',
     name: 'Republic / Independence Day',
+    pillLabel: 'Tricolor Special',
     icon: '🇮🇳',
-    bannerTitle: '🇮🇳 Tricolor Festive Specials 🇮🇳',
+    motif: '🇮🇳 ✨ 🕊️',
+    bannerTitle: 'Tricolor Festive Specials',
     bannerSub: 'Celebrating together with homemade flavours',
-    cardBg: 'linear-gradient(135deg, #FFF3E0 0%, #FFFFFF 50%, #E8F5E9 100%)',
-    cardBorder: '#FF9933',
-    iconBg: '#E3F2FD',
-    iconColor: '#0D47A1',
-    textColor: '#1A237E',
-    subColor: '#2E7D32',
-    bannerBg: 'linear-gradient(90deg, #FF9933 0%, #138808 100%)',
+    accent: '#137333',
+    accentSoft: '#EEF7F0',
+    cardBorder: '#FFCC80',
+    iconBg: '#FFF3E0',
+    iconColor: '#E65100',
+    bannerBg: 'linear-gradient(135deg, #E67E22 0%, #1E8449 100%)',
     bannerText: '#FFFFFF',
-    menuBg: '#F9FBF9'
+    menuBg: '#F9FCF9',
+    dotColor: 'rgba(19, 115, 51, 0.09)',
+    btnBg: '#137333'
   },
   holi: {
     key: 'holi',
     name: 'Holi',
+    pillLabel: 'Holi Special',
     icon: '🎨',
-    bannerTitle: '🎨 Happy Holi Specials 🌈',
+    motif: '🎨 🌈 ✨',
+    bannerTitle: 'Happy Holi Specials',
     bannerSub: 'Gujiya, chaat & colourful festive favourites',
-    cardBg: 'linear-gradient(135deg, #FCE4EC 0%, #FFF9C4 52%, #E0F7FA 100%)',
-    cardBorder: '#EC407A',
-    iconBg: '#F8BBD0',
-    iconColor: '#AD1457',
-    textColor: '#880E4F',
-    subColor: '#6A1B9A',
-    bannerBg: 'linear-gradient(135deg, #EC407A 0%, #AB47BC 50%, #26C6DA 100%)',
+    accent: '#C2185B',
+    accentSoft: '#FCE4EC',
+    cardBorder: '#F48FB1',
+    iconBg: '#FCE4EC',
+    iconColor: '#C2185B',
+    bannerBg: 'linear-gradient(135deg, #D81B60 0%, #8E24AA 55%, #00ACC1 100%)',
     bannerText: '#FFFFFF',
-    menuBg: '#FFF7FA'
+    menuBg: '#FFF8FB',
+    dotColor: 'rgba(194, 24, 91, 0.09)',
+    btnBg: '#C2185B'
   },
   navratri: {
     key: 'navratri',
     name: 'Navratri / Durga Puja',
+    pillLabel: 'Navratri Special',
     icon: '🔱',
-    bannerTitle: '🔱 Shubh Navratri & Puja Specials 🌺',
+    motif: '🔱 🌺 🪔',
+    bannerTitle: 'Shubh Navratri & Puja Specials',
     bannerSub: 'Pure satvik, falahaar & festive bhog',
-    cardBg: 'linear-gradient(135deg, #FFEBEE 0%, #FFF8E1 100%)',
-    cardBorder: '#C62828',
-    iconBg: '#FFCDD2',
+    accent: '#B71C1C',
+    accentSoft: '#FFEBEE',
+    cardBorder: '#EF9A9A',
+    iconBg: '#FFEBEE',
     iconColor: '#B71C1C',
-    textColor: '#7F0000',
-    subColor: '#A14600',
     bannerBg: 'linear-gradient(135deg, #B71C1C 0%, #E65100 100%)',
     bannerText: '#FFF8E1',
-    menuBg: '#FFF8F6'
+    menuBg: '#FFF9F7',
+    dotColor: 'rgba(183, 28, 28, 0.09)',
+    btnBg: '#B71C1C'
   },
   eid: {
     key: 'eid',
     name: 'Eid',
+    pillLabel: 'Eid Mubarak',
     icon: '🌙',
-    bannerTitle: '🌙 Eid Mubarak Specials ✨',
+    motif: '🌙 ⭐ ✨',
+    bannerTitle: 'Eid Mubarak Specials',
     bannerSub: 'Royal feasts, kebabs & sweet celebrations',
-    cardBg: 'linear-gradient(135deg, #0D3B2E 0%, #165B46 100%)',
-    cardBorder: '#D4AF37',
-    iconBg: 'rgba(212, 175, 55, 0.22)',
-    iconColor: '#F6D365',
-    textColor: '#FFFFFF',
-    subColor: '#CDE8DC',
+    accent: '#0F5C45',
+    accentSoft: '#E8F5F0',
+    cardBorder: '#A7D7C5',
+    iconBg: '#E8F5F0',
+    iconColor: '#0F5C45',
     bannerBg: 'linear-gradient(135deg, #0D3B2E 0%, #1B6E55 100%)',
-    bannerText: '#F6D365',
-    menuBg: '#F2F9F6'
+    bannerText: '#FFE082',
+    menuBg: '#F4FAF7',
+    dotColor: 'rgba(15, 92, 69, 0.09)',
+    btnBg: '#0F5C45'
   },
   rakhi: {
     key: 'rakhi',
     name: 'Raksha Bandhan',
+    pillLabel: 'Rakhi Special',
     icon: '🧵',
-    bannerTitle: '🧵 Happy Raksha Bandhan Specials 🎁',
+    motif: '🧵 🎁 🍬',
+    bannerTitle: 'Happy Raksha Bandhan Specials',
     bannerSub: 'Homemade sweets & festive gift treats',
-    cardBg: 'linear-gradient(135deg, #FCE4EC 0%, #FFF3E0 100%)',
-    cardBorder: '#D81B60',
-    iconBg: '#F8BBD0',
+    accent: '#AD1457',
+    accentSoft: '#FCE4EC',
+    cardBorder: '#F48FB1',
+    iconBg: '#FCE4EC',
     iconColor: '#AD1457',
-    textColor: '#880E4F',
-    subColor: '#9C4221',
-    bannerBg: 'linear-gradient(135deg, #C2185B 0%, #F57C00 100%)',
+    bannerBg: 'linear-gradient(135deg, #C2185B 0%, #EF6C00 100%)',
     bannerText: '#FFFFFF',
-    menuBg: '#FFF6F8'
+    menuBg: '#FFF8FA',
+    dotColor: 'rgba(173, 20, 87, 0.09)',
+    btnBg: '#AD1457'
   },
   janmashtami: {
     key: 'janmashtami',
     name: 'Janmashtami',
+    pillLabel: 'Janmashtami',
     icon: '🦚',
-    bannerTitle: '🦚 Happy Janmashtami Specials ✨',
+    motif: '🦚 ✨ 🪈',
+    bannerTitle: 'Happy Janmashtami Specials',
     bannerSub: 'Traditional prasad, sweets & vrat treats',
-    cardBg: 'linear-gradient(135deg, #E0F2F1 0%, #FFFDE7 100%)',
-    cardBorder: '#00897B',
-    iconBg: '#B2DFDB',
-    iconColor: '#004D40',
-    textColor: '#004D40',
-    subColor: '#1565C0',
+    accent: '#00695C',
+    accentSoft: '#E0F2F1',
+    cardBorder: '#80CBC4',
+    iconBg: '#E0F2F1',
+    iconColor: '#00695C',
     bannerBg: 'linear-gradient(135deg, #00695C 0%, #1565C0 100%)',
     bannerText: '#FFF59D',
-    menuBg: '#F3FAF9'
+    menuBg: '#F4FBFA',
+    dotColor: 'rgba(0, 105, 92, 0.09)',
+    btnBg: '#00695C'
   },
   ganesh: {
     key: 'ganesh',
     name: 'Ganesh Chaturthi',
+    pillLabel: 'Ganesh Chaturthi',
     icon: '🪔',
-    bannerTitle: '🪔 Ganesh Chaturthi Specials 🌼',
+    motif: '🪔 🌼 🍬',
+    bannerTitle: 'Ganesh Chaturthi Specials',
     bannerSub: 'Fresh modaks, laddus & auspicious treats',
-    cardBg: 'linear-gradient(135deg, #FFF3E0 0%, #FFECB3 100%)',
-    cardBorder: '#EF6C00',
-    iconBg: '#FFE082',
-    iconColor: '#E65100',
-    textColor: '#BF360C',
-    subColor: '#8D4E00',
-    bannerBg: 'linear-gradient(135deg, #E65100 0%, #FFA000 100%)',
+    accent: '#D84315',
+    accentSoft: '#FFF3E0',
+    cardBorder: '#FFCC80',
+    iconBg: '#FFF3E0',
+    iconColor: '#D84315',
+    bannerBg: 'linear-gradient(135deg, #D84315 0%, #F57C00 100%)',
     bannerText: '#FFFFFF',
-    menuBg: '#FFF9F0'
+    menuBg: '#FFFBF5',
+    dotColor: 'rgba(216, 67, 21, 0.09)',
+    btnBg: '#D84315'
   },
   diwali: {
     key: 'diwali',
     name: 'Diwali',
+    pillLabel: 'Diwali Special',
     icon: '🪔',
-    bannerTitle: '🪔 Shubh Deepavali Specials ✨',
+    motif: '🪔 ✨ 🎇',
+    bannerTitle: 'Shubh Deepavali Specials',
     bannerSub: 'Handcrafted mithai, namkeen & festive hampers',
-    cardBg: 'linear-gradient(135deg, #4A1230 0%, #7B1E3A 100%)',
-    cardBorder: '#FFB300',
-    iconBg: 'rgba(255, 179, 0, 0.24)',
-    iconColor: '#FFD54F',
-    textColor: '#FFF8E1',
-    subColor: '#FFECB3',
-    bannerBg: 'linear-gradient(135deg, #4A1230 0%, #8E244D 55%, #C65D00 100%)',
-    bannerText: '#FFD54F',
-    menuBg: '#FFF9F2'
+    accent: '#8E244D',
+    accentSoft: '#FDF1F5',
+    cardBorder: '#F2C97D',
+    iconBg: '#FFF8E1',
+    iconColor: '#C65D00',
+    bannerBg: 'linear-gradient(135deg, #4A1230 0%, #8E244D 58%, #C65D00 100%)',
+    bannerText: '#FFE082',
+    menuBg: '#FFFBF5',
+    dotColor: 'rgba(198, 93, 0, 0.10)',
+    btnBg: '#8E244D'
   },
   christmas: {
     key: 'christmas',
     name: 'Christmas',
+    pillLabel: 'Christmas Special',
     icon: '🎄',
-    bannerTitle: '🎄 Merry Christmas Specials ❄️',
+    motif: '🎄 ❄️ 🎁',
+    bannerTitle: 'Merry Christmas Specials',
     bannerSub: 'Freshly baked cakes, treats & holiday cheer',
-    cardBg: 'linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%)',
-    cardBorder: '#D32F2F',
-    iconBg: 'rgba(255, 255, 255, 0.18)',
-    iconColor: '#FFFFFF',
-    textColor: '#FFFFFF',
-    subColor: '#FFCDD2',
+    accent: '#1B5E20',
+    accentSoft: '#E8F5E9',
+    cardBorder: '#A5D6A7',
+    iconBg: '#E8F5E9',
+    iconColor: '#1B5E20',
     bannerBg: 'linear-gradient(135deg, #B71C1C 0%, #1B5E20 100%)',
     bannerText: '#FFFFFF',
-    menuBg: '#F4FAF5'
+    menuBg: '#F6FBF7',
+    dotColor: 'rgba(27, 94, 32, 0.09)',
+    btnBg: '#B71C1C'
   },
   valentine: {
     key: 'valentine',
     name: "Valentine's / Special Day",
+    pillLabel: 'Special Day',
     icon: '❤️',
-    bannerTitle: '❤️ Special Day Treats ❤️',
+    motif: '❤️ ✨ 🧁',
+    bannerTitle: 'Special Day Treats',
     bannerSub: 'Sweet surprises & celebratory delights',
-    cardBg: 'linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%)',
-    cardBorder: '#E91E63',
-    iconBg: '#FFFFFF',
-    iconColor: '#D81B60',
-    textColor: '#880E4F',
-    subColor: '#AD1457',
-    bannerBg: 'linear-gradient(135deg, #C2185B 0%, #EC407A 100%)',
+    accent: '#C2185B',
+    accentSoft: '#FCE4EC',
+    cardBorder: '#F48FB1',
+    iconBg: '#FCE4EC',
+    iconColor: '#C2185B',
+    bannerBg: 'linear-gradient(135deg, #AD1457 0%, #E91E63 100%)',
     bannerText: '#FFFFFF',
-    menuBg: '#FFF5F8'
+    menuBg: '#FFF7FA',
+    dotColor: 'rgba(194, 24, 91, 0.09)',
+    btnBg: '#C2185B'
   }
 };
 
@@ -400,6 +439,7 @@ function applySectionSettingsToUI() {
       const titleEl = custCard.querySelector('.dash-text h3');
       const descEl = custCard.querySelector('.dash-text p');
       const iconEl = custCard.querySelector('.dash-icon');
+      const arrowEl = custCard.querySelector('.dash-arrow');
       const statusPill = document.getElementById(`cust-disabled-pill-${menuKey}`);
 
       if (titleEl) titleEl.textContent = label;
@@ -413,27 +453,46 @@ function applySectionSettingsToUI() {
         if (statusPill) statusPill.style.display = 'inline-block';
       }
 
-      // Apply Festive Special Theme to Customer Dashboard Card
+      // Subtle, readable Festive Special accent on Customer Dashboard Card (no full box fill)
       if (menuKey === 'festive') {
+        const themePill = document.getElementById('festive-card-theme-pill');
         if (festiveTheme.key !== 'default' && enabled) {
-          custCard.style.background = festiveTheme.cardBg;
+          custCard.classList.add('festive-card-accented');
+          custCard.style.background = '#FFFFFF';
           custCard.style.borderColor = festiveTheme.cardBorder;
-          if (titleEl) titleEl.style.color = festiveTheme.textColor;
-          if (descEl) descEl.style.color = festiveTheme.subColor;
+          custCard.style.borderLeft = `6px solid ${festiveTheme.accent}`;
+          custCard.style.boxShadow = '0 5px 14px rgba(0, 0, 0, 0.06)';
           if (iconEl) {
             iconEl.textContent = festiveTheme.icon;
             iconEl.style.background = festiveTheme.iconBg;
             iconEl.style.color = festiveTheme.iconColor;
           }
+          if (arrowEl) {
+            arrowEl.style.color = festiveTheme.accent;
+          }
+          if (themePill) {
+            themePill.textContent = `${festiveTheme.icon} ${festiveTheme.pillLabel}`;
+            themePill.style.background = festiveTheme.accentSoft;
+            themePill.style.color = festiveTheme.accent;
+            themePill.style.borderColor = festiveTheme.cardBorder;
+            themePill.style.display = 'inline-flex';
+          }
         } else {
+          custCard.classList.remove('festive-card-accented');
           custCard.style.background = '';
           custCard.style.borderColor = '';
-          if (titleEl) titleEl.style.color = '';
-          if (descEl) descEl.style.color = '';
+          custCard.style.borderLeft = '';
+          custCard.style.boxShadow = '';
           if (iconEl) {
             iconEl.textContent = cfg.icon;
             iconEl.style.background = '#E8F5E9';
             iconEl.style.color = '#2E7D32';
+          }
+          if (arrowEl) {
+            arrowEl.style.color = '';
+          }
+          if (themePill) {
+            themePill.style.display = 'none';
           }
         }
       }
@@ -473,6 +532,8 @@ function applySectionSettingsToUI() {
         }
         if (kIconEl) {
           kIconEl.textContent = festiveTheme.icon;
+          kIconEl.style.background = festiveTheme.iconBg;
+          kIconEl.style.color = festiveTheme.iconColor;
         }
       }
     }
@@ -500,28 +561,52 @@ function applySectionSettingsToUI() {
 }
 
 function applyFestiveMenuDecoration(menuKey) {
+  const customerView = document.getElementById('customer-view');
   const banner = document.getElementById('festive-theme-banner');
   const upperHalf = document.getElementById('customer-upper-half');
-  if (!banner || !upperHalf) return;
+  const sectionTitleEl = document.getElementById('customer-menu-section-title');
+  if (!customerView || !banner || !upperHalf) return;
 
   if (menuKey === 'festive' && isSectionEnabled('festive')) {
     const theme = getFestiveTheme();
     if (theme.key !== 'default') {
+      customerView.classList.add('festive-themed-active');
+      customerView.style.setProperty('--festive-accent', theme.accent);
+      customerView.style.setProperty('--festive-accent-soft', theme.accentSoft);
+      customerView.style.setProperty('--festive-card-border', theme.cardBorder);
+      customerView.style.setProperty('--festive-btn-bg', theme.btnBg);
+      customerView.style.setProperty('--festive-dot', theme.dotColor);
+
       banner.style.display = 'block';
       banner.style.background = theme.bannerBg;
       banner.style.color = theme.bannerText;
       banner.innerHTML = `
-        <div style="font-size: 1rem; font-weight: 800;">${theme.bannerTitle}</div>
-        <div style="font-size: 0.8rem; opacity: 0.92; margin-top: 2px;">${theme.bannerSub}</div>
+        <div class="festive-banner-motif">${theme.motif}</div>
+        <div class="festive-banner-title">${theme.bannerTitle}</div>
+        <div class="festive-banner-sub">${theme.bannerSub}</div>
       `;
-      upperHalf.style.background = theme.menuBg;
+
+      upperHalf.style.backgroundColor = theme.menuBg;
+      if (sectionTitleEl) {
+        sectionTitleEl.innerHTML = `<span style="margin-right:6px;">${theme.icon}</span>${getSectionLabel('festive')}`;
+      }
       return;
     }
   }
 
+  customerView.classList.remove('festive-themed-active');
+  customerView.style.removeProperty('--festive-accent');
+  customerView.style.removeProperty('--festive-accent-soft');
+  customerView.style.removeProperty('--festive-card-border');
+  customerView.style.removeProperty('--festive-btn-bg');
+  customerView.style.removeProperty('--festive-dot');
+
   banner.style.display = 'none';
   banner.innerHTML = '';
-  upperHalf.style.background = '';
+  upperHalf.style.backgroundColor = '';
+  if (sectionTitleEl) {
+    sectionTitleEl.textContent = getSectionLabel(menuKey);
+  }
 }
 
 function toggleSectionEnabled(menuKey) {
