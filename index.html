@@ -10,7 +10,7 @@
 
   <title>Foodies Point Beta</title>
 
-  <link rel="manifest" href="/manifest.json?v=75.4">
+  <link rel="manifest" href="/manifest.json?v=75.5">
   <meta name="theme-color" content="#D9534F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -403,6 +403,21 @@
       transform: scale(0.97);
     }
 
+    /* SUBTLE FESTIVE PILL ON CUSTOMER DASHBOARD CARD */
+    .festive-card-theme-pill {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin-top: 7px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      width: fit-content;
+    }
+
     /* DISABLED SECTION STATE (CUSTOMER DASHBOARD) */
     .dash-card.section-disabled {
       opacity: 0.52;
@@ -410,6 +425,7 @@
       pointer-events: none;
       background: #F1F1F1 !important;
       border-color: #DCDCDC !important;
+      border-left: 2px solid #DCDCDC !important;
     }
 
     .cust-disabled-pill {
@@ -489,15 +505,101 @@
       color: #E65100;
     }
 
-    /* FESTIVE THEME BANNER INSIDE CUSTOMER VIEW */
+    /* FESTIVE THEME BANNER & INSIDE-SECTION DECORATIONS */
     .festive-theme-banner {
       display: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       text-align: center;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
       flex-shrink: 0;
+    }
+
+    .festive-theme-banner::before,
+    .festive-theme-banner::after {
+      content: '';
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .festive-theme-banner::before {
+      top: -28px;
+      left: -24px;
+    }
+
+    .festive-theme-banner::after {
+      bottom: -30px;
+      right: -20px;
+    }
+
+    .festive-banner-motif {
+      font-size: 0.95rem;
+      letter-spacing: 5px;
+      margin-bottom: 4px;
+    }
+
+    .festive-banner-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+
+    .festive-banner-sub {
+      font-size: 0.8rem;
+      opacity: 0.94;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* INSIDE FESTIVE SECTION: TASTEFUL, READABLE ACCENTS */
+    #customer-view.festive-themed-active .customer-upper {
+      border-bottom-color: var(--festive-accent);
+      background-image: radial-gradient(var(--festive-dot) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+    }
+
+    #customer-view.festive-themed-active #customer-menu-section-title {
+      color: var(--festive-accent);
+      display: flex;
+      align-items: center;
+    }
+
+    #customer-view.festive-themed-active .menu-card {
+      background: var(--white);
+      border: 1px solid var(--festive-card-border);
+      border-left: 4px solid var(--festive-accent);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    #customer-view.festive-themed-active .dish-info h4 {
+      color: var(--text-dark);
+    }
+
+    #customer-view.festive-themed-active .dish-info .price {
+      color: var(--festive-accent);
+      font-weight: 700;
+    }
+
+    #customer-view.festive-themed-active .quantity-stepper {
+      background: var(--festive-accent-soft);
+      border-color: var(--festive-card-border);
+    }
+
+    #customer-view.festive-themed-active .quantity-stepper button {
+      color: var(--festive-accent);
+    }
+
+    #customer-view.festive-themed-active .btn-place-order {
+      background: var(--festive-btn-bg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     /* FESTIVE THEME PICKER MODAL LIST */
@@ -1360,7 +1462,7 @@
 
         <div class="app-title" id="main-app-title">
           <span id="main-app-title-text">Foodies Point</span>
-          <span id="kitchen-version-badge">v75.4-Beta</span>
+          <span id="kitchen-version-badge">v75.5-Beta</span>
         </div>
 
         <div class="header-right-group">
@@ -1394,6 +1496,7 @@
             <div class="dash-text">
               <h3>Festive Special</h3>
               <p>Exclusive combos & sweets</p>
+              <span class="festive-card-theme-pill" id="festive-card-theme-pill"></span>
               <span class="cust-disabled-pill" id="cust-disabled-pill-festive">Unavailable</span>
             </div>
             <div class="dash-arrow">➔</div>
@@ -1773,6 +1876,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=75.4"></script>
+  <script src="/app.js?v=75.5"></script>
 </body>
 </html>
