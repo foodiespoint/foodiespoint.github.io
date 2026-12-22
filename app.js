@@ -1,12 +1,13 @@
 // ==========================================================================
-// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.5 - BETA ISOLATED)
+// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.6 - BETA ISOLATED)
 // ==========================================================================
-const CURRENT_APP_VERSION = "v75.5";
+const CURRENT_APP_VERSION = "v75.6";
 const VAPID_PUBLIC_KEY = "BCYZCGMueIWWUU7cA2m4-fmHK0gEbmwqfSMHyzXr4AGdyhDi53mct0OoEfnPttK-1D3LV8guB3-RtfFYABa82bo";
 const RENDER_BACKEND_URL = "https://foodies-backend-9vvj.onrender.com";
 
 let db = null;
-let currentAppView = 'dashboard'; 
+let currentAppView = 'dashboard';
+let previousCustomerView = 'dashboard';
 
 try {
   const firebaseConfig = {
@@ -873,18 +874,32 @@ function executeAppLogin() {
 }
 
 // ==========================================================================
-// 2B. CUSTOMER DASHBOARD ROUTING ENGINE
+// 2B. CUSTOMER DASHBOARD, MENU & ORDER HISTORY ROUTING ENGINE
 // ==========================================================================
+function syncCustomerHeaderOrdersBtn() {
+  const ordersBtn = document.getElementById('header-customer-orders-btn');
+  if (!ordersBtn) return;
+
+  if (!isKitchenMode && (currentAppView === 'dashboard' || currentAppView === 'live-menu')) {
+    ordersBtn.style.display = 'inline-flex';
+  } else {
+    ordersBtn.style.display = 'none';
+  }
+}
+
 function showDashboard(pushToHistory = true) {
   currentAppView = 'dashboard';
+  previousCustomerView = 'dashboard';
   
   document.getElementById('customer-view').style.display = 'none';
+  document.getElementById('customer-orders-view').style.display = 'none';
   document.getElementById('kitchen-dashboard-view').style.display = 'none';
   document.getElementById('kitchen-view').style.display = 'none';
   document.getElementById('home-dashboard-view').style.display = 'flex';
   
   document.getElementById('header-back-btn').style.display = 'none';
   document.getElementById('main-app-title-text').textContent = 'Foodies Point';
+  syncCustomerHeaderOrdersBtn();
 
   applySectionSettingsToUI();
 
@@ -900,10 +915,12 @@ function openMenuCategory(menuKey = 'daily', pushToHistory = true) {
 
   activeCustomerMenuKey = cfg.key;
   currentAppView = 'live-menu';
+  previousCustomerView = 'live-menu';
 
   markMenuItemsAsSeen(cfg.key);
 
   document.getElementById('home-dashboard-view').style.display = 'none';
+  document.getElementById('customer-orders-view').style.display = 'none';
   document.getElementById('kitchen-dashboard-view').style.display = 'none';
   document.getElementById('kitchen-view').style.display = 'none';
   document.getElementById('customer-view').style.display = 'flex';
@@ -911,6 +928,7 @@ function openMenuCategory(menuKey = 'daily', pushToHistory = true) {
   const activeLabel = getSectionLabel(cfg.key);
   document.getElementById('header-back-btn').style.display = 'inline-flex';
   document.getElementById('main-app-title-text').textContent = activeLabel;
+  syncCustomerHeaderOrdersBtn();
 
   const sectionTitleEl = document.getElementById('customer-menu-section-title');
   if (sectionTitleEl) sectionTitleEl.textContent = activeLabel;
@@ -919,6 +937,35 @@ function openMenuCategory(menuKey = 'daily', pushToHistory = true) {
   renderCustomerMenuFromSnapshot(menuSnapshotsByKey[cfg.key]);
 
   if (pushToHistory) history.pushState({ page: 'live-menu', menuKey: cfg.key }, '', `#menu-${cfg.key}`);
+}
+
+function openCustomerOrdersPage(pushToHistory = true) {
+  if (isKitchenMode) return;
+
+  if (currentAppView === 'live-menu' || currentAppView === 'dashboard') {
+    previousCustomerView = currentAppView;
+  }
+  currentAppView = 'customer-orders';
+
+  document.getElementById('home-dashboard-view').style.display = 'none';
+  document.getElementById('customer-view').style.display = 'none';
+  document.getElementById('kitchen-dashboard-view').style.display = 'none';
+  document.getElementById('kitchen-view').style.display = 'none';
+  document.getElementById('customer-orders-view').style.display = 'flex';
+
+  document.getElementById('header-back-btn').style.display = 'inline-flex';
+  document.getElementById('main-app-title-text').textContent = 'My Orders';
+  syncCustomerHeaderOrdersBtn();
+
+  renderCustomerOrderHistory();
+
+  if (pushToHistory) {
+    history.pushState(
+      { page: 'customer-orders', from: previousCustomerView, menuKey: activeCustomerMenuKey },
+      '',
+      '#orders'
+    );
+  }
 }
 
 function openLiveMenu(pushToHistory = true) {
@@ -1988,7 +2035,7 @@ function renderCustomerMenuFromSnapshot(activeIds) {
 
   if (!isSectionEnabled(cfg.key)) {
     container.innerHTML = `
-      <div style="text-align:center; padding: 40px 20px; color:#555;">
+      <div style="text-align:center; padding: 48px 20px; color:#555;">
         <div style="font-size: 2.3rem; margin-bottom: 10px;">⏸️</div>
         <h3 style="color:#D9534F; font-size: 1.1rem; margin-bottom: 6px;">${activeLabel} is Currently Unavailable</h3>
         <p style="font-size: 0.92rem; color: #666;">This section has been temporarily disabled by the kitchen.</p>
@@ -2001,7 +2048,7 @@ function renderCustomerMenuFromSnapshot(activeIds) {
   // 6 PM - 9 PM closing window applies ONLY to Daily Live Menu; all other sections remain open
   if (activeCustomerMenuKey === 'daily' && isDuringBreakWindow()) {
     container.innerHTML = `
-      <div style="text-align:center; padding: 40px 20px; color:#555;">
+      <div style="text-align:center; padding: 48px 20px; color:#555;">
         <div style="font-size: 2.5rem; margin-bottom: 12px;">🌙</div>
         <h3 style="color:#D9534F; font-size: 1.15rem; margin-bottom: 8px;">We're Closed for the Day!</h3>
         <p style="font-size: 0.95rem; line-height: 1.5; color: #666;">
@@ -2019,7 +2066,7 @@ function renderCustomerMenuFromSnapshot(activeIds) {
   const isWeightMenu = !!cfg.isWeightBased;
 
   if (!activeIds || Object.keys(activeIds).length === 0) {
-    container.innerHTML = `<p style="text-align:center; padding: 40px 20px; color:#666;">The kitchen is preparing ${activeLabel}. Please check back shortly!</p>`;
+    container.innerHTML = `<p style="text-align:center; padding: 48px 20px; color:#666;">The kitchen is preparing ${activeLabel}. Please check back shortly!</p>`;
     return;
   }
 
@@ -2121,7 +2168,7 @@ function updateQuantity(dishId, change) {
 }
 
 // ==========================================================================
-// 13. ORDER SUBMISSION ENGINE
+// 13. ORDER SUBMISSION ENGINE & DEDICATED ORDER HISTORY
 // ==========================================================================
 let pendingCustomerOrder = null;
 
@@ -2292,7 +2339,7 @@ function renderCustomerOrderHistory() {
   const pastOrders = JSON.parse(localStorage.getItem('fp_beta_customer_orders') || '[]');
 
   if (pastOrders.length === 0) {
-    container.innerHTML = `<p style="text-align:center; padding: 20px; color:#666;">No past orders yet. Orders placed from this device will appear here!</p>`;
+    container.innerHTML = `<p style="text-align:center; padding: 48px 20px; color:#666;">No past orders yet. Orders placed from this device will appear here!</p>`;
     return;
   }
 
@@ -2308,8 +2355,12 @@ function renderCustomerOrderHistory() {
 
     const dateStr = new Date(myOrder.timestamp).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     
+    const sectionTagHtml = myOrder.menuLabel
+      ? `<div style="font-size: 0.74rem; font-weight: 700; color: #666; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px;">${myOrder.menuLabel}</div>`
+      : '';
+
     const typeEmoji = myOrder.orderType === 'Delivery' ? '🚚' : '🥡';
-    const deliveryStr = `<div style="font-weight: 600; color: #1565C0; margin: 8px 0; background: #E3F2FD; display: inline-block; padding: 3px 8px; border-radius: 6px;">
+    const deliveryStr = `<div style="font-weight: 600; color: #1565C0; margin: 8px 0; background: #E3F2FD; display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.85rem;">
         ${typeEmoji} ${myOrder.orderType} @ ${myOrder.scheduledTime}
     </div>`;
 
@@ -2319,6 +2370,7 @@ function renderCustomerOrderHistory() {
     }
 
     card.innerHTML = `
+      ${sectionTagHtml}
       <div class="customer-order-header">
         <div style="display: flex; flex-direction: column;">
           <span style="font-weight: 700; font-size: 0.95rem; color: #2D2D2D;">${dateStr}</span>
@@ -2326,9 +2378,9 @@ function renderCustomerOrderHistory() {
         </div>
         <span class="status-badge status-${myOrder.status}">${myOrder.status}</span>
       </div>
-      <p style="font-size: 0.88rem; color: #444; margin-bottom: 4px; line-height: 1.4;">${itemsSummary}</p>
+      <p style="font-size: 0.9rem; color: #444; margin-bottom: 4px; line-height: 1.45;">${itemsSummary}</p>
       ${deliveryStr}
-      <div style="font-weight: 700; color: #D9534F; font-size: 0.95rem; margin-top: 8px;">Total: ${totalDisplay}</div>
+      <div style="font-weight: 700; color: #D9534F; font-size: 0.98rem; margin-top: 8px;">Total: ${totalDisplay}</div>
     `;
 
     container.appendChild(card);
@@ -2462,12 +2514,14 @@ function enterKitchenMode() {
 
   document.getElementById('home-dashboard-view').style.display = 'none';
   document.getElementById('customer-view').style.display = 'none';
+  document.getElementById('customer-orders-view').style.display = 'none';
 
   document.getElementById('header-back-btn').style.display = 'inline-flex';
   
   document.getElementById('main-app-title-text').textContent = 'Foodies Point';
   document.getElementById('kitchen-version-badge').style.display = 'inline-block';
   document.getElementById('header-main-menu-btn').style.display = 'inline-flex';
+  syncCustomerHeaderOrdersBtn();
 
   showKitchenDashboardHub(false);
   
@@ -2489,6 +2543,12 @@ function handleHeaderBack() {
     closeKitchenSubPage(true);
   } else if (isKitchenMode && kitchenMenuView && kitchenMenuView.style.display === 'flex') {
     closeKitchenMenuEditor(true);
+  } else if (!isKitchenMode && currentAppView === 'customer-orders') {
+    if (previousCustomerView === 'live-menu') {
+      openMenuCategory(activeCustomerMenuKey, true);
+    } else {
+      showDashboard(true);
+    }
   } else if (!isKitchenMode && currentAppView === 'live-menu') {
     showDashboard(true);
   } else {
@@ -2710,7 +2770,11 @@ window.addEventListener('popstate', (e) => {
       exitKitchenMode(false);
     }
   } else {
-    if (e.state && e.state.page === 'dashboard') {
+    if (e.state && e.state.page === 'live-menu') {
+      openMenuCategory(e.state.menuKey || 'daily', false);
+    } else if (e.state && e.state.page === 'customer-orders') {
+      openCustomerOrdersPage(false);
+    } else {
       showDashboard(false);
     }
   }
