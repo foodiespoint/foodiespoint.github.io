@@ -1,7 +1,7 @@
 // ==========================================================================
-// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.8 - BETA ISOLATED)
+// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.9 - BETA ISOLATED)
 // ==========================================================================
-const CURRENT_APP_VERSION = "v75.8";
+const CURRENT_APP_VERSION = "v75.9";
 const VAPID_PUBLIC_KEY = "BCYZCGMueIWWUU7cA2m4-fmHK0gEbmwqfSMHyzXr4AGdyhDi53mct0OoEfnPttK-1D3LV8guB3-RtfFYABa82bo";
 const RENDER_BACKEND_URL = "https://foodies-backend-9vvj.onrender.com";
 
@@ -120,11 +120,13 @@ function mergeDefaultFestiveItems(remoteCatalog) {
     ? remoteCatalog.filter(Boolean)
     : (remoteCatalog && typeof remoteCatalog === 'object' ? Object.values(remoteCatalog).filter(Boolean) : []);
 
+  const deletedDefaults = sectionSettings.festive?.deletedDefaults || {};
   const merged = [...remoteList];
   const existingIds = new Set(merged.map(i => i.id));
   const existingNames = new Set(merged.map(i => (i.name || '').trim().toLowerCase()));
 
   DEFAULT_FESTIVE_ITEMS.forEach((defItem) => {
+    if (deletedDefaults[defItem.id]) return;
     const normName = defItem.name.trim().toLowerCase();
     if (!existingIds.has(defItem.id) && !existingNames.has(normName)) {
       merged.push({ ...defItem });
@@ -384,13 +386,11 @@ const FESTIVE_THEMES = {
   }
 };
 
-// Dropdown options: 100gm up to 1kg (1000gm) in increments of 50gm
 const DROPDOWN_WEIGHT_STEPS_GRAMS = [
   100, 150, 200, 250, 300, 350, 400, 450, 500,
   550, 600, 650, 700, 750, 800, 850, 900, 950, 1000
 ];
 
-// Stepper (+/-) maximum limit: 2.5kg (2500gm)
 const MAX_STEPPER_WEIGHT_GRAMS = 2500;
 
 function formatWeightLabel(grams) {
@@ -464,7 +464,6 @@ function applySectionSettingsToUI() {
     const label = getSectionLabel(menuKey);
     const desc = getSectionDesc(menuKey);
 
-    // 1. Update Customer Dashboard Card
     const custCard = document.getElementById(cfg.cardId);
     if (custCard) {
       const titleEl = custCard.querySelector('.dash-text h3');
@@ -528,7 +527,6 @@ function applySectionSettingsToUI() {
       }
     }
 
-    // 2. Update Kitchen Dashboard Hub Card
     const kitchenCard = document.getElementById(`kitchen-card-${menuKey}`);
     if (kitchenCard) {
       const kTitleEl = kitchenCard.querySelector('.dash-text h3');
@@ -584,6 +582,9 @@ function applySectionSettingsToUI() {
     const kSectionTitle = document.getElementById('kitchen-section-title');
     if (kSectionTitle) {
       kSectionTitle.textContent = `Kitchen Console - ${getSectionLabel(activeKitchenMenuKey)}`;
+    }
+    if (activeKitchenMenuKey === 'festive') {
+      renderKitchenMenu();
     }
     renderKitchenOrdersAccordion();
   }
@@ -1714,7 +1715,9 @@ function loadDynamicMenuCatalog() {
   if (!db) return;
   db.ref('beta_menu_catalog').on('value', (snap) => {
     const catalog = snap.val();
-    activeMenuItems = catalog ? catalog : [...DEFAULT_MENU_ITEMS];
+    activeMenuItems = Array.isArray(catalog)
+      ? catalog.filter(Boolean)
+      : (catalog && typeof catalog === 'object' ? Object.values(catalog).filter(Boolean) : [...DEFAULT_MENU_ITEMS]);
     if (isKitchenMode && activeKitchenMenuKey === 'daily') renderKitchenMenu();
     if (!isKitchenMode && currentAppView === 'live-menu' && activeCustomerMenuKey === 'daily') {
       renderCustomerMenuFromSnapshot(menuSnapshotsByKey.daily);
@@ -1894,6 +1897,39 @@ function saveEditedItem() {
   closeEditItemModal();
 }
 
+function deleteKitchenCatalogItem(id) {
+  const cfg = MENU_CONFIGS[activeKitchenMenuKey] || MENU_CONFIGS.daily;
+  const catalog = getCatalogForMenu(activeKitchenMenuKey);
+  const item = catalog.find(i => i.id === id);
+  if (!item) return;
+
+  if (!confirm(`Delete "${item.name}" permanently from ${getSectionLabel(cfg.key)}?`)) {
+    return;
+  }
+
+  delete kitchenCheckedState[id];
+  if (db) {
+    db.ref(`${cfg.dbPath}/${id}`).remove();
+  }
+
+  if (activeKitchenMenuKey === 'daily') {
+    activeMenuItems = activeMenuItems.filter(i => i.id !== id);
+    if (db) db.ref('beta_menu_catalog').set(activeMenuItems);
+  } else {
+    if (activeKitchenMenuKey === 'festive' && DEFAULT_FESTIVE_ITEMS.some(d => d.id === id)) {
+      if (!sectionSettings.festive) sectionSettings.festive = {};
+      if (!sectionSettings.festive.deletedDefaults) sectionSettings.festive.deletedDefaults = {};
+      sectionSettings.festive.deletedDefaults[id] = true;
+      if (db) db.ref(`beta_section_settings/festive/deletedDefaults/${id}`).set(true);
+    }
+    const updatedList = catalog.filter(i => i.id !== id);
+    sectionCatalogsByKey[activeKitchenMenuKey] = updatedList;
+    if (db && cfg) db.ref(cfg.catalogPath).set(updatedList);
+  }
+
+  renderKitchenMenu();
+}
+
 // ==========================================================================
 // 9. UNIFIED APP DROPDOWN MENU
 // ==========================================================================
@@ -1984,10 +2020,11 @@ function renderKitchenMenu() {
           <div class="price">₹${dish.price}${priceSuffix}</div>
         </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+      <div class="kitchen-item-actions">
         <button type="button" class="btn-oos ${isOOS ? 'is-oos' : ''}" onclick="toggleOutOfStock('${dish.id}')">
           ${isOOS ? '🔴 Out of Stock' : '🟢 In Stock'}
         </button>
+        <button type="button" class="btn-delete-item" onclick="deleteKitchenCatalogItem('${dish.id}')" aria-label="Delete item">🗑</button>
       </div>
     `;
     container.appendChild(card);
@@ -2007,7 +2044,10 @@ function renderKitchenMenu() {
           <div class="price">₹${dish.price}${priceSuffix}</div>
         </div>
       </div>
-      <button type="button" class="btn-edit-item" onclick="openEditItemModal('${dish.id}')">✏ Edit</button>
+      <div class="kitchen-item-actions">
+        <button type="button" class="btn-edit-item" onclick="openEditItemModal('${dish.id}')">✏ Edit</button>
+        <button type="button" class="btn-delete-item" onclick="deleteKitchenCatalogItem('${dish.id}')" aria-label="Delete item">🗑</button>
+      </div>
     `;
     container.appendChild(card);
   });
@@ -2035,7 +2075,10 @@ function renderKitchenMenu() {
               <div class="price">₹${dish.price}${priceSuffix}</div>
             </div>
           </div>
-          <button type="button" class="btn-edit-item" onclick="openEditItemModal('${dish.id}')">✏ Edit</button>
+          <div class="kitchen-item-actions">
+            <button type="button" class="btn-edit-item" onclick="openEditItemModal('${dish.id}')">✏ Edit</button>
+            <button type="button" class="btn-delete-item" onclick="deleteKitchenCatalogItem('${dish.id}')" aria-label="Delete item">🗑</button>
+          </div>
         `;
         container.appendChild(card);
       });
@@ -2326,9 +2369,32 @@ function updateQuantity(dishId, change) {
 }
 
 // ==========================================================================
-// 13. ORDER SUBMISSION ENGINE & DEDICATED ORDER HISTORY
+// 13. ORDER SUBMISSION ENGINE & MANUAL DELIVERY TIME (AM / PM)
 // ==========================================================================
 let pendingCustomerOrder = null;
+let selectedDeliveryMeridiem = 'PM';
+
+function selectDeliveryMeridiem(period) {
+  selectedDeliveryMeridiem = period;
+  const amBtn = document.getElementById('delivery-am-btn');
+  const pmBtn = document.getElementById('delivery-pm-btn');
+  if (amBtn) amBtn.classList.toggle('is-active', period === 'AM');
+  if (pmBtn) pmBtn.classList.toggle('is-active', period === 'PM');
+}
+
+function handleOrderTypeChange() {
+  const orderType = document.getElementById('order-type-select')?.value;
+  const takeawayTimeInput = document.getElementById('order-time-input');
+  const deliveryTimeRow = document.getElementById('delivery-manual-time-row');
+
+  if (orderType === 'Delivery') {
+    if (takeawayTimeInput) takeawayTimeInput.style.display = 'none';
+    if (deliveryTimeRow) deliveryTimeRow.style.display = 'flex';
+  } else {
+    if (takeawayTimeInput) takeawayTimeInput.style.display = 'block';
+    if (deliveryTimeRow) deliveryTimeRow.style.display = 'none';
+  }
+}
 
 function openOrderOptionsModal() {
   if (!isSectionEnabled(activeCustomerMenuKey)) {
@@ -2389,7 +2455,9 @@ function openOrderOptionsModal() {
     menuKey: cfg.key,
     menuLabel: getSectionLabel(cfg.key)
   };
-  
+
+  handleOrderTypeChange();
+  selectDeliveryMeridiem(selectedDeliveryMeridiem);
   document.getElementById('order-options-modal').style.display = 'flex';
 }
 
@@ -2400,11 +2468,21 @@ function closeOrderOptionsModal() {
 
 async function finalizeOrderPlacement() {
   const orderType = document.getElementById('order-type-select').value;
-  const scheduledTime = document.getElementById('order-time-input').value;
+  let scheduledTime = '';
 
-  if (!scheduledTime) {
-    alert("Please select a preferred time for your order.");
-    return;
+  if (orderType === 'Delivery') {
+    const typedTime = (document.getElementById('delivery-time-text')?.value || '').trim();
+    if (!typedTime) {
+      alert("Please type a preferred delivery time (e.g. 7:30).");
+      return;
+    }
+    scheduledTime = `${typedTime} ${selectedDeliveryMeridiem}`;
+  } else {
+    scheduledTime = document.getElementById('order-time-input').value;
+    if (!scheduledTime) {
+      alert("Please select a preferred time for your order.");
+      return;
+    }
   }
 
   document.getElementById('order-options-modal').style.display = 'none';
@@ -2482,7 +2560,10 @@ function executeFirebaseOrderSubmission(orderItems, totalAmount, customerProfile
         if (span) span.textContent = 0;
         updateWeightStepperUI(dish.id, dish.price);
       });
-      document.getElementById('order-time-input').value = "";
+      const takeawayInput = document.getElementById('order-time-input');
+      if (takeawayInput) takeawayInput.value = "";
+      const deliveryInput = document.getElementById('delivery-time-text');
+      if (deliveryInput) deliveryInput.value = "";
     })
     .catch((error) => {
       console.error("Error placing order:", error);
