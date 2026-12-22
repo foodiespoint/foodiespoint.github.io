@@ -1,18 +1,18 @@
 // ==========================================================================
-// FOODIES POINT SERVICE WORKER (BETA ENVIRONMENT - v75.5)
+// FOODIES POINT SERVICE WORKER (BETA ENVIRONMENT - v75.6)
 // ==========================================================================
-const CACHE_NAME = 'fp-beta-cache-v75.5';
+const CACHE_NAME = 'fp-beta-cache-v75.6';
 
 const ASSETS_TO_CACHE = [
   '/',
-  '/index.html?v=75.5',
-  '/app.js?v=75.5',
-  '/manifest.json?v=75.5',
+  '/index.html?v=75.6',
+  '/app.js?v=75.6',
+  '/manifest.json?v=75.6',
   '/icon.png'
 ];
 
 self.addEventListener('install', (event) => {
-  console.log('[Beta SW v75.5] Installing new service worker...');
+  console.log('[Beta SW v75.6] Installing new service worker...');
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -22,7 +22,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  console.log('[Beta SW v75.5] Activating & wiping old caches...');
+  console.log('[Beta SW v75.6] Activating & wiping old caches...');
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
@@ -37,7 +37,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('push', (event) => {
-  console.log('[Beta SW v75.5] Native Push Event Received:', event);
+  console.log('[Beta SW v75.6] Native Push Event Received:', event);
 
   let data = { title: "Foodies Point Beta 🍛", body: "Today's live menu is updated!" };
   if (event.data) {
