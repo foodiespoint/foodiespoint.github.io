@@ -1,7 +1,7 @@
 // ==========================================================================
-// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.6 - BETA ISOLATED)
+// 1. FIREBASE & RENDER VAPID CONFIGURATION (v75.7 - BETA ISOLATED)
 // ==========================================================================
-const CURRENT_APP_VERSION = "v75.6";
+const CURRENT_APP_VERSION = "v75.7";
 const VAPID_PUBLIC_KEY = "BCYZCGMueIWWUU7cA2m4-fmHK0gEbmwqfSMHyzXr4AGdyhDi53mct0OoEfnPttK-1D3LV8guB3-RtfFYABa82bo";
 const RENDER_BACKEND_URL = "https://foodies-backend-9vvj.onrender.com";
 
@@ -103,6 +103,17 @@ const MENU_CONFIGS = {
     badgeId: 'dash-badge-bakery'
   }
 };
+
+const DEFAULT_FESTIVE_ITEMS = [
+  { id: 'fest-001', category: '', name: 'Tutty-Fruity Cup', price: 18 },
+  { id: 'fest-002', category: '', name: 'Chocolate Cup Cake', price: 22 },
+  { id: 'fest-003', category: '', name: 'Choco-Lava Cup Cake', price: 38 },
+  { id: 'fest-004', category: '', name: 'Fruit n Nuts Sponge Cup Cake', price: 40 },
+  { id: 'fest-005', category: '', name: 'Donut', price: 28 },
+  { id: 'fest-006', category: '', name: 'Croissant', price: 48 },
+  { id: 'fest-007', category: '', name: 'Triangle Mini Pizza', price: 50 },
+  { id: 'fest-008', category: '', name: 'Veg. Burger', price: 50 }
+];
 
 const FESTIVE_THEMES = {
   default: {
@@ -387,7 +398,7 @@ const menuSnapshotsByKey = {
 };
 
 const sectionCatalogsByKey = {
-  festive: [],
+  festive: [...DEFAULT_FESTIVE_ITEMS],
   party: [],
   preserved: [],
   bakery: []
@@ -591,6 +602,7 @@ function applyFestiveMenuDecoration(menuKey) {
       if (sectionTitleEl) {
         sectionTitleEl.innerHTML = `<span style="margin-right:6px;">${theme.icon}</span>${getSectionLabel('festive')}`;
       }
+      requestAnimationFrame(updateCustomMenuScrollbar);
       return;
     }
   }
@@ -608,6 +620,7 @@ function applyFestiveMenuDecoration(menuKey) {
   if (sectionTitleEl) {
     sectionTitleEl.textContent = getSectionLabel(menuKey);
   }
+  requestAnimationFrame(updateCustomMenuScrollbar);
 }
 
 function toggleSectionEnabled(menuKey) {
@@ -759,6 +772,120 @@ function updateDashboardMenuHighlight(menuKey) {
   } else {
     card.classList.remove('has-new-items');
   }
+}
+
+// ==========================================================================
+// 1C. ALWAYS-VISIBLE CUSTOM MENU SCROLLBAR WITH UP & DOWN ARROWS
+// ==========================================================================
+function updateCustomMenuScrollbar() {
+  const scrollEl = document.getElementById('customer-menu-scroll-area');
+  const rail = document.getElementById('menu-custom-scrollbar');
+  const track = document.getElementById('menu-scroll-track');
+  const thumb = document.getElementById('menu-scroll-thumb');
+  const upBtn = document.getElementById('menu-scroll-up-btn');
+  const downBtn = document.getElementById('menu-scroll-down-btn');
+
+  if (!scrollEl || !rail || !track || !thumb) return;
+
+  const clientH = scrollEl.clientHeight;
+  const scrollH = scrollEl.scrollHeight;
+
+  if (scrollH > clientH + 2) {
+    rail.style.display = 'flex';
+    const trackH = track.clientHeight;
+    if (trackH <= 0) return;
+
+    const thumbH = Math.max(28, (clientH / scrollH) * trackH);
+    const maxScroll = scrollH - clientH;
+    const scrollRatio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollEl.scrollTop / maxScroll)) : 0;
+    const maxThumbTop = Math.max(0, trackH - thumbH);
+
+    thumb.style.height = `${thumbH}px`;
+    thumb.style.transform = `translateY(${scrollRatio * maxThumbTop}px)`;
+
+    if (upBtn) upBtn.disabled = (scrollEl.scrollTop <= 1);
+    if (downBtn) downBtn.disabled = (scrollEl.scrollTop >= maxScroll - 1);
+  } else {
+    rail.style.display = 'none';
+  }
+}
+
+function scrollCustomerMenu(deltaY) {
+  const scrollEl = document.getElementById('customer-menu-scroll-area');
+  if (!scrollEl) return;
+  scrollEl.scrollBy({ top: deltaY, behavior: 'smooth' });
+}
+
+function initCustomMenuScrollbar() {
+  const scrollEl = document.getElementById('customer-menu-scroll-area');
+  const track = document.getElementById('menu-scroll-track');
+  const thumb = document.getElementById('menu-scroll-thumb');
+  if (!scrollEl || !track || !thumb) return;
+
+  scrollEl.addEventListener('scroll', updateCustomMenuScrollbar, { passive: true });
+  window.addEventListener('resize', updateCustomMenuScrollbar);
+
+  let isDragging = false;
+  let dragStartY = 0;
+  let dragStartScrollTop = 0;
+
+  const startDrag = (clientY) => {
+    isDragging = true;
+    dragStartY = clientY;
+    dragStartScrollTop = scrollEl.scrollTop;
+    thumb.classList.add('is-dragging');
+  };
+
+  const moveDrag = (clientY) => {
+    if (!isDragging) return;
+    const trackH = track.clientHeight;
+    const thumbH = thumb.offsetHeight;
+    const maxThumbTop = Math.max(1, trackH - thumbH);
+    const maxScroll = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
+    const deltaY = clientY - dragStartY;
+    scrollEl.scrollTop = dragStartScrollTop + (deltaY / maxThumbTop) * maxScroll;
+  };
+
+  const endDrag = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    thumb.classList.remove('is-dragging');
+  };
+
+  thumb.addEventListener('touchstart', (e) => {
+    if (e.touches.length > 0) {
+      e.preventDefault();
+      startDrag(e.touches[0].clientY);
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchmove', (e) => {
+    if (isDragging && e.touches.length > 0) {
+      e.preventDefault();
+      moveDrag(e.touches[0].clientY);
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchend', endDrag);
+
+  thumb.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    startDrag(e.clientY);
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (isDragging) moveDrag(e.clientY);
+  });
+
+  window.addEventListener('mouseup', endDrag);
+
+  track.addEventListener('click', (e) => {
+    if (e.target === thumb) return;
+    const rect = track.getBoundingClientRect();
+    const clickRatio = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+    const maxScroll = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
+    scrollEl.scrollTo({ top: clickRatio * maxScroll, behavior: 'smooth' });
+  });
 }
 
 // ==========================================================================
@@ -932,6 +1059,9 @@ function openMenuCategory(menuKey = 'daily', pushToHistory = true) {
 
   const sectionTitleEl = document.getElementById('customer-menu-section-title');
   if (sectionTitleEl) sectionTitleEl.textContent = activeLabel;
+
+  const scrollEl = document.getElementById('customer-menu-scroll-area');
+  if (scrollEl) scrollEl.scrollTop = 0;
 
   applyFestiveMenuDecoration(cfg.key);
   renderCustomerMenuFromSnapshot(menuSnapshotsByKey[cfg.key]);
@@ -1578,7 +1708,11 @@ function loadDynamicMenuCatalog() {
     const cfg = MENU_CONFIGS[menuKey];
     db.ref(cfg.catalogPath).on('value', (snap) => {
       const catalog = snap.val();
-      sectionCatalogsByKey[menuKey] = Array.isArray(catalog) ? catalog : [];
+      if (Array.isArray(catalog) && catalog.length > 0) {
+        sectionCatalogsByKey[menuKey] = catalog;
+      } else {
+        sectionCatalogsByKey[menuKey] = (menuKey === 'festive') ? [...DEFAULT_FESTIVE_ITEMS] : [];
+      }
       if (isKitchenMode && activeKitchenMenuKey === menuKey) renderKitchenMenu();
       if (!isKitchenMode && currentAppView === 'live-menu' && activeCustomerMenuKey === menuKey) {
         renderCustomerMenuFromSnapshot(menuSnapshotsByKey[menuKey]);
@@ -2042,6 +2176,7 @@ function renderCustomerMenuFromSnapshot(activeIds) {
       </div>
     `;
     if (placeOrderBtn) placeOrderBtn.disabled = true;
+    requestAnimationFrame(updateCustomMenuScrollbar);
     return;
   }
 
@@ -2058,6 +2193,7 @@ function renderCustomerMenuFromSnapshot(activeIds) {
       </div>
     `;
     if (placeOrderBtn) placeOrderBtn.disabled = true;
+    requestAnimationFrame(updateCustomMenuScrollbar);
     return;
   }
 
@@ -2067,6 +2203,7 @@ function renderCustomerMenuFromSnapshot(activeIds) {
 
   if (!activeIds || Object.keys(activeIds).length === 0) {
     container.innerHTML = `<p style="text-align:center; padding: 48px 20px; color:#666;">The kitchen is preparing ${activeLabel}. Please check back shortly!</p>`;
+    requestAnimationFrame(updateCustomMenuScrollbar);
     return;
   }
 
@@ -2130,6 +2267,8 @@ function renderCustomerMenuFromSnapshot(activeIds) {
       container.appendChild(card);
     }
   });
+
+  requestAnimationFrame(updateCustomMenuScrollbar);
 }
 
 function listenForCustomerLiveMenu() {
@@ -3029,6 +3168,7 @@ function initFoodiesPoint() {
   warmUpPushServer();
   enforceInstallGate();
   initSecretTitleSlider();
+  initCustomMenuScrollbar();
   checkDaily6PMReset();
   
   updateCustomerPresence();
