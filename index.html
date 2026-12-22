@@ -10,7 +10,7 @@
 
   <title>Foodies Point Beta</title>
 
-  <link rel="manifest" href="/manifest.json?v=75.8">
+  <link rel="manifest" href="/manifest.json?v=75.9">
   <meta name="theme-color" content="#D9534F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -47,7 +47,6 @@
       background-color: var(--bg-light);
     }
 
-    /* SPLASH / LANDING SCREEN - Pure solid white */
     #app-splash-screen {
       display: none; 
       position: fixed;
@@ -108,7 +107,6 @@
       margin: 4px 0 0 0;
     }
 
-    /* LOADING SPINNER BOX - Static at final top position (25%) */
     .splash-loader-box {
       position: absolute;
       top: 25%;
@@ -361,7 +359,6 @@
       font-weight: 700;
     }
 
-    /* HOME DASHBOARD & KITCHEN DASHBOARD HUB STYLES */
     #home-dashboard-view, #kitchen-dashboard-view {
       display: none; 
       position: absolute;
@@ -429,7 +426,6 @@
       transform: scale(0.97);
     }
 
-    /* SUBTLE FESTIVE PILL ON CUSTOMER DASHBOARD CARD */
     .festive-card-theme-pill {
       display: none;
       align-items: center;
@@ -444,7 +440,6 @@
       width: fit-content;
     }
 
-    /* DISABLED SECTION STATE (CUSTOMER DASHBOARD) */
     .dash-card.section-disabled {
       opacity: 0.52;
       filter: grayscale(0.75);
@@ -467,7 +462,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* KITCHEN HUB CARD LAYOUT WITH CONTROLS */
     .kitchen-dash-card {
       flex-direction: column;
       align-items: stretch;
@@ -531,7 +525,6 @@
       color: #E65100;
     }
 
-    /* FESTIVE THEME BANNER & INSIDE-SECTION DECORATIONS */
     .festive-theme-banner {
       display: none;
       position: relative;
@@ -585,7 +578,6 @@
       font-weight: 500;
     }
 
-    /* INSIDE FESTIVE SECTION: TASTEFUL, READABLE ACCENTS */
     #customer-view.festive-themed-active .customer-full-menu {
       background-image: radial-gradient(var(--festive-dot) 1.5px, transparent 1.5px);
       background-size: 18px 18px;
@@ -637,7 +629,6 @@
       background: var(--festive-accent);
     }
 
-    /* FESTIVE THEME PICKER MODAL LIST */
     .theme-options-list {
       display: flex;
       flex-direction: column;
@@ -691,7 +682,6 @@
       font-size: 1rem;
     }
 
-    /* GREEN HIGHLIGHT & TEXTLESS BADGE DOT WHEN NEW ITEMS ARE POSTED */
     .dash-card.has-new-items {
       border-color: #2E7D32;
       background: #F4FBF5;
@@ -755,7 +745,6 @@
       color: #2E7D32;
     }
 
-    /* FULL-SCREEN CUSTOMER MENU VIEW */
     #customer-view {
       display: none; 
       position: absolute;
@@ -803,7 +792,6 @@
       display: none;
     }
 
-    /* ALWAYS-VISIBLE CUSTOM SCROLLBAR RAIL WITH UP/DOWN ARROWS */
     .custom-scrollbar-rail {
       display: none;
       flex-direction: column;
@@ -897,7 +885,6 @@
       box-shadow: none;
     }
 
-    /* DEDICATED CUSTOMER ORDER HISTORY PAGE */
     #customer-orders-view {
       display: none;
       position: absolute;
@@ -1008,6 +995,13 @@
       color: #2E7D32;
     }
 
+    .kitchen-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .btn-oos {
       border: 1px solid var(--primary-color);
       background: var(--white);
@@ -1035,6 +1029,26 @@
       cursor: pointer;
       font-weight: 600;
       color: #333;
+      white-space: nowrap;
+    }
+
+    .btn-delete-item {
+      background: #FFEBEE;
+      border: 1px solid #EF9A9A;
+      color: #C62828;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-delete-item:active {
+      background: #FFCDD2;
+      transform: scale(0.95);
     }
 
     .badge-oos {
@@ -1075,7 +1089,6 @@
       font-size: 0.9rem;
     }
 
-    /* WEIGHT STEPPER (+ AND - OUTSIDE, DROPDOWN WITH DOWN ARROW INSIDE) */
     .weight-stepper {
       display: flex;
       align-items: center;
@@ -1138,6 +1151,44 @@
       font-size: 0.62rem;
       color: var(--primary-color);
       pointer-events: none;
+    }
+
+    /* MANUAL DELIVERY TIME + SEPARATE AM / PM SELECTION BOXES */
+    .delivery-manual-time-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .delivery-manual-time-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meridiem-box-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-meridiem-box {
+      width: 46px;
+      height: 42px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-light);
+      color: #555;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-meridiem-box.is-active {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(217, 83, 79, 0.3);
     }
 
     .customer-order-card {
@@ -1262,7 +1313,6 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* INCOMING ORDERS SECTION DROPDOWN ACCORDION */
     .orders-dropdown-section {
       margin-bottom: 12px;
       border-radius: 14px;
@@ -1432,7 +1482,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     
-    /* UNIFIED APP DROPDOWN */
     .app-dropdown {
       display: none;
       position: fixed;
@@ -1604,7 +1653,7 @@
 
         <div class="app-title" id="main-app-title">
           <span id="main-app-title-text">Foodies Point</span>
-          <span id="kitchen-version-badge">v75.7-Beta</span>
+          <span id="kitchen-version-badge">v75.9-Beta</span>
         </div>
 
         <div class="header-right-group">
@@ -1620,7 +1669,6 @@
         </div>
 
         <div class="dash-grid">
-          <!-- Button 1: Daily Live Menu -->
           <div class="dash-card" id="dash-card-daily" onclick="openMenuCategory('daily')">
             <span class="menu-new-badge" id="dash-badge-daily"></span>
             <div class="dash-icon" style="background: #FFF3E0; color: #E65100;">🍲</div>
@@ -1632,7 +1680,6 @@
             <div class="dash-arrow">➔</div>
           </div>
 
-          <!-- Button 2: Festive Special -->
           <div class="dash-card" id="dash-card-festive" onclick="openMenuCategory('festive')">
             <span class="menu-new-badge" id="dash-badge-festive"></span>
             <div class="dash-icon" style="background: #E8F5E9; color: #2E7D32;">🎉</div>
@@ -1645,7 +1692,6 @@
             <div class="dash-arrow">➔</div>
           </div>
           
-          <!-- Button 3: Bulk / Party Orders -->
           <div class="dash-card" id="dash-card-party" onclick="openMenuCategory('party')">
             <span class="menu-new-badge" id="dash-badge-party"></span>
             <div class="dash-icon" style="background: #E3F2FD; color: #1565C0;">🎊</div>
@@ -1657,7 +1703,6 @@
             <div class="dash-arrow">➔</div>
           </div>
 
-          <!-- Button 4: Preserved Food and Condiments -->
           <div class="dash-card" id="dash-card-preserved" onclick="openMenuCategory('preserved')">
             <span class="menu-new-badge" id="dash-badge-preserved"></span>
             <div class="dash-icon" style="background: #FFF8E1; color: #F57F17;">🫙</div>
@@ -1669,7 +1714,6 @@
             <div class="dash-arrow">➔</div>
           </div>
 
-          <!-- Button 5: Bakery Products -->
           <div class="dash-card" id="dash-card-bakery" onclick="openMenuCategory('bakery')">
             <span class="menu-new-badge" id="dash-badge-bakery"></span>
             <div class="dash-icon" style="background: #FCE4EC; color: #C2185B;">🥐</div>
@@ -1727,7 +1771,6 @@
         </div>
 
         <div class="dash-grid">
-          <!-- Kitchen Card 1: Daily Live Menu -->
           <div class="dash-card kitchen-dash-card" id="kitchen-card-daily" onclick="openKitchenMenuSection('daily')">
             <div class="kitchen-card-main">
               <div class="dash-icon" style="background: #FFF3E0; color: #E65100;">🍲</div>
@@ -1743,7 +1786,6 @@
             </div>
           </div>
 
-          <!-- Kitchen Card 2: Festive Special -->
           <div class="dash-card kitchen-dash-card" id="kitchen-card-festive" onclick="openKitchenMenuSection('festive')">
             <div class="kitchen-card-main">
               <div class="dash-icon" style="background: #E8F5E9; color: #2E7D32;">🎉</div>
@@ -1760,7 +1802,6 @@
             </div>
           </div>
           
-          <!-- Kitchen Card 3: Bulk / Party Orders -->
           <div class="dash-card kitchen-dash-card" id="kitchen-card-party" onclick="openKitchenMenuSection('party')">
             <div class="kitchen-card-main">
               <div class="dash-icon" style="background: #E3F2FD; color: #1565C0;">🎊</div>
@@ -1776,7 +1817,6 @@
             </div>
           </div>
 
-          <!-- Kitchen Card 4: Preserved Food and Condiments -->
           <div class="dash-card kitchen-dash-card" id="kitchen-card-preserved" onclick="openKitchenMenuSection('preserved')">
             <div class="kitchen-card-main">
               <div class="dash-icon" style="background: #FFF8E1; color: #F57F17;">🫙</div>
@@ -1792,7 +1832,6 @@
             </div>
           </div>
 
-          <!-- Kitchen Card 5: Bakery Products -->
           <div class="dash-card kitchen-dash-card" id="kitchen-card-bakery" onclick="openKitchenMenuSection('bakery')">
             <div class="kitchen-card-main">
               <div class="dash-icon" style="background: #FCE4EC; color: #C2185B;">🥐</div>
@@ -1954,13 +1993,21 @@
       
       <div class="form-field-group">
         <span class="form-label">Order Type:</span>
-        <select id="order-type-select">
+        <select id="order-type-select" onchange="handleOrderTypeChange()">
           <option value="Takeaway">🥡 Takeaway (Pick up)</option>
           <option value="Delivery">🚚 Delivery</option>
         </select>
 
         <span class="form-label" style="margin-top: 8px;">Preferred Time:</span>
         <input type="time" id="order-time-input" required>
+
+        <div id="delivery-manual-time-row" class="delivery-manual-time-row">
+          <input type="text" id="delivery-time-text" inputmode="numeric" placeholder="e.g. 7:30" maxlength="8">
+          <div class="meridiem-box-group">
+            <button type="button" id="delivery-am-btn" class="btn-meridiem-box" onclick="selectDeliveryMeridiem('AM')">AM</button>
+            <button type="button" id="delivery-pm-btn" class="btn-meridiem-box is-active" onclick="selectDeliveryMeridiem('PM')">PM</button>
+          </div>
+        </div>
       </div>
 
       <div style="display: flex; gap: 8px;">
@@ -2029,6 +2076,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=75.7"></script>
+  <script src="/app.js?v=75.9"></script>
 </body>
 </html>
